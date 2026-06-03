@@ -1,0 +1,377 @@
+/* ================= IMPORT FONTS ================= */
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500;700&display=swap');
+
+/* ================= COMPREHENSIVE THEME ROOT ================= */
+:root, html[data-theme="dark"], body.dark {
+  --bg-base: #020b18;
+  --bg-grad-1: #0a1628;
+  --bg-grad-2: #050e1e;
+  --glass-bg: rgba(10, 30, 70, 0.45);
+  --glass-border: rgba(56, 139, 253, 0.25);
+  --glass-shine: rgba(100, 180, 255, 0.08);
+  --shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
+  --glow: 0 0 35px rgba(56, 139, 253, 0.18);
+  --accent: #3b82f6;
+  --accent-2: #60a5fa;
+  --accent-glow: rgba(59, 130, 246, 0.4);
+  --danger: #ef4444;
+  --danger-glow: rgba(239, 68, 68, 0.35);
+  --text-primary: #7994ba;
+  --text-secondary: #7ca5d4;
+  --text-muted: #4a6fa5;
+  --input-bg: rgba(6, 20, 50, 0.6);
+  --input-border: rgba(56, 139, 253, 0.3);
+  --btn-bg: rgba(15, 40, 90, 0.6);
+  --btn-border: rgba(56, 139, 253, 0.35);
+  --header-border: rgba(56, 139, 253, 0.2);
+  --severity-low: #22c55e;
+  --severity-med: #f59e0b;
+  --severity-high: #ef4444;
+  --status-active: #3b82f6;
+  --status-res: #22c55e;
+
+  --bg-gradient: 
+    radial-gradient(ellipse 80% 50% at 20% -10%, rgba(29, 78, 216, 0.3) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 80% 100%, rgba(14, 50, 140, 0.25) 0%, transparent 50%),
+    linear-gradient(160deg, var(--bg-grad-1) 0%, var(--bg-base) 50%, var(--bg-grad-2) 100%);
+}
+
+html[data-theme="light"], body.light {
+  --bg-base: #dce8f8;
+  --bg-grad-1: #e8f1fc;
+  --bg-grad-2: #cfe0f5;
+  --glass-bg: rgba(255, 255, 255, 0.6);
+  --glass-border: rgba(59, 130, 246, 0.3);
+  --glass-shine: rgba(255, 255, 255, 0.75);
+  --shadow: 0 12px 32px rgba(30, 80, 180, 0.12);
+  --glow: 0 0 25px rgba(59, 130, 246, 0.15);
+  --accent: #2563eb;
+  --accent-2: #3b82f6;
+  --accent-glow: rgba(37, 99, 235, 0.25);
+  --danger: #dc2626;
+  --danger-glow: rgba(220, 38, 38, 0.2);
+  --text-primary: #0f172a;
+  --text-secondary: #1e40af;
+  --text-muted: #64748b;
+  --input-bg: rgba(255, 255, 255, 0.85);
+  --input-border: rgba(59, 130, 246, 0.35);
+  --btn-bg: rgba(219, 234, 254, 0.7);
+  --btn-border: rgba(59, 130, 246, 0.4);
+  --header-border: rgba(59, 130, 246, 0.2);
+  --severity-low: #16a34a;
+  --severity-med: #d97706;
+  --severity-high: #dc2626;
+  --status-active: #2563eb;
+  --status-res: #16a34a;
+
+  --bg-gradient: 
+    radial-gradient(ellipse 80% 50% at 20% -10%, rgba(147, 197, 253, 0.45) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 80% 100%, rgba(191, 219, 254, 0.35) 0%, transparent 50%),
+    linear-gradient(160deg, #e8f1fc 0%, var(--bg-base) 50%, #cfe0f5 100%);
+}
+
+/* ================= SYSTEM RESET ================= */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  font-family: 'DM Sans', sans-serif;
+  min-height: 100vh;
+  background: var(--bg-gradient) !important;
+  color: var(--text-primary);
+  transition: background 0.4s cubic-bezier(0.4, 0, 0.2, 1), color 0.3s ease;
+  background-attachment: fixed;
+}
+
+.container {
+  width: 92%;
+  max-width: 840px;
+  margin: 0 auto;
+  padding: 40px 20px 80px;
+}
+
+/* ================= SPACIOUS HEADER ================= */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 28px;
+  margin-bottom: 32px;
+  border-radius: 24px;
+  border: 1px solid var(--header-border);
+  background: var(--glass-bg);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  box-shadow: var(--glow), var(--shadow);
+}
+
+.header h2 {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 1.35rem;
+  letter-spacing: -0.02em;
+  background: linear-gradient(135deg, var(--accent-2), var(--text-primary));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.header-actions {
+  display: flex;
+  gap: 12px;
+}
+
+/* ================= HIGH-END NAVY GLASS CARD ================= */
+.card.glass {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(30px);
+  -webkit-backdrop-filter: blur(30px);
+  border-radius: 24px;
+  padding: 32px;
+  margin-bottom: 28px; /* Fixed cramped layouts */
+  box-shadow: var(--shadow), var(--glow);
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card.glass::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, var(--glass-shine) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.card.glass h3 {
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 1.15rem;
+  margin-bottom: 24px;
+  color: var(--text-primary);
+}
+
+/* ================= MODERNIZED GRID FORM ================= */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px; /* Room to breathe */
+}
+
+/* ================= INPUT STYLING ================= */
+.input {
+  width: 100%;
+  padding: 14px 18px;
+  border-radius: 14px;
+  border: 1px solid var(--input-border);
+  background: var(--input-bg);
+  color: var(--text-primary);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.95rem;
+  outline: none;
+  transition: all 0.2s ease;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px var(--accent-glow);
+}
+
+.input option {
+  background: var(--bg-base);
+  color: var(--text-primary);
+}
+
+textarea.input {
+  min-height: 100px;
+  resize: vertical;
+}
+
+/* ================= OVAL RECTANGLE BUTTONS ================= */
+.btn {
+  padding: 12px 28px;
+  border-radius: 999px; /* This guarantees a perfect oval-rectangle / capsule shape */
+  border: 1px solid var(--btn-border);
+  background: var(--btn-bg);
+  color: var(--text-primary);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px var(--accent-glow);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+/* Primary Capsule Button */
+.btn.primary {
+  border-color: var(--accent);
+  background: linear-gradient(135deg, rgba(59,130,246,0.35), rgba(37,99,235,0.25));
+  color: var(--accent-2);
+}
+.btn.primary:hover {
+  background: linear-gradient(135deg, rgba(59,130,246,0.55), rgba(37,99,235,0.4));
+}
+
+/* Danger Capsule Button */
+.btn.danger {
+  border-color: var(--danger);
+  background: linear-gradient(135deg, rgba(239,68,68,0.25), rgba(220,38,38,0.15));
+  color: #ff6b6b;
+}
+.btn.danger:hover {
+  background: linear-gradient(135deg, rgba(239,68,68,0.45), rgba(220,38,38,0.3));
+  color: #ffffff;
+  box-shadow: 0 6px 20px var(--danger-glow);
+}
+
+/* Form Submission Extra Spacing padding */
+.action-submit {
+  margin-top: 8px;
+  align-self: flex-start;
+}
+
+/* ================= SECTION TITLES & CONTENT ================= */
+.section-title {
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 1.1rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin: 44px 0 20px;
+}
+
+.card.glass p.location-text {
+  font-size: 0.95rem;
+  color: var(--text-primary);
+  margin-top: 12px;
+}
+
+.card.glass p.desc-text {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  margin-top: 8px;
+  line-height: 1.6;
+}
+
+.card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 4px;
+}
+
+.badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 8px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.badge.low    { background: rgba(34,197,94,0.15);  color: var(--severity-low);  border: 1px solid rgba(34,197,94,0.3); }
+.badge.medium { background: rgba(245,158,11,0.15); color: var(--severity-med);  border: 1px solid rgba(245,158,11,0.3); }
+.badge.high   { background: rgba(239,68,68,0.15);  color: var(--severity-high); border: 1px solid rgba(239,68,68,0.3); }
+.badge.active   { background: rgba(59,130,246,0.15); color: var(--status-active); border: 1px solid rgba(59,130,246,0.3); }
+.badge.resolved { background: rgba(34,197,94,0.15);  color: var(--status-res);   border: 1px solid rgba(34,197,94,0.3); }
+
+.card-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid var(--glass-border);
+}
+
+.muted {
+  opacity: 0.6;
+  font-size: 0.8rem;
+  margin-top: 14px;
+}
+
+.loading-text {
+  text-align: center;
+  color: var(--text-muted);
+  padding: 30px;
+}
+
+/* ================= INTERACTION ANIMATIONS ================= */
+@keyframes fadeSlideIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.card.glass {
+  animation: fadeSlideIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+
+
+/* ================= INTERACTIVE MAP STYLING ================= */
+.map-container-wrapper {
+  margin-bottom: 32px;
+  border-radius: 24px;
+  overflow: hidden;
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow), var(--glow);
+}
+
+.leaflet-container {
+  width: 100%;
+  height: 380px;
+  background: var(--bg-base) !important;
+}
+
+/* Custom Glassmorphic Popups inside the map */
+.leaflet-popup-content-wrapper {
+  background: var(--glass-bg) !important;
+  backdrop-filter: blur(20px) !important;
+  -webkit-backdrop-filter: blur(20px) !important;
+  border: 1px solid var(--glass-border) !important;
+  color: var(--text-primary) !important;
+  border-radius: 14px !important;
+  box-shadow: var(--shadow) !important;
+}
+
+.leaflet-popup-tip {
+  background: var(--glass-bg) !important;
+  border: 1px solid var(--glass-border) !important;
+}
+
+.leaflet-popup-content h4 {
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  margin-bottom: 6px;
+  color: var(--text-primary);
+}
+
+/* Map Zoom Control UI custom look */
+.leaflet-bar a {
+  background-color: var(--glass-bg) !important;
+  color: var(--text-primary) !important;
+  border-color: var(--glass-border) !important;
+  backdrop-filter: blur(10px);
+}
+.leaflet-bar a:hover {
+  background-color: var(--btn-border) !important;
+}
